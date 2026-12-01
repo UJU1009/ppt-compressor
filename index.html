@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPTX 초고화질 10MB 압축기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <path d="M9 15v-4h2a2 2 0 0 1 0 4H9z"/>
+              <path d="M9 15v3"/>
+            </svg>
+          </div>
+          <div>
+            <h1>PPTX 초고화질 압축기</h1>
+            <p class="subtitle">글자·레이아웃은 100% 그대로 보존하고, 사진 화질은 최대치로 유지하며 10MB 이하로 자동 최적화합니다.</p>
+          </div>
+        </div>
+        <button id="btnCopyUrl" class="btn-ghost" type="button" title="어느 컴퓨터에서나 접속할 수 있는 이 웹앱 주소 복사">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          웹 주소 복사
+        </button>
+      </div>
+      <div class="trust-badges">
+        <span class="trust-badge">
+          <span class="dot dot-green"></span>
+          텍스트·폰트·수식·벡터 100% 원본 보존
+        </span>
+        <span class="trust-badge">
+          <span class="dot dot-blue"></span>
+          24단계 이진 탐색 최고 화질 자동 선택
+        </span>
+        <span class="trust-badge">
+          <span class="dot dot-purple"></span>
+          100% 브라우저 직접 처리 · 외부 서버 파일 전송 없음
+        </span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- 업로드 & 설정 영역 -->
+      <section id="uploadSection" class="card">
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="PPTX 파일 선택 또는 드래그 앤 드롭">
+          <input id="fileInput" type="file" accept=".pptx,.ppt" hidden />
+          <div class="drop-icon">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <div class="drop-title">PPTX 파일을 여기에 끌어다 놓거나 클릭해서 선택하세요</div>
+          <div class="drop-desc">지원 형식: PowerPoint 프레젠테이션 (<code>.pptx</code>) · 어떤 컴퓨터·브라우저에서나 바로 변환</div>
+        </div>
+
+        <!-- 선택된 파일 미리보기 -->
+        <div id="selectedFileBar" class="selected-file hidden">
+          <div class="file-info">
+            <div class="file-badge">PPTX</div>
+            <div class="file-meta">
+              <div id="selectedFileName" class="file-name"></div>
+              <div id="selectedFileSize" class="file-size"></div>
+            </div>
+          </div>
+          <button id="btnClearFile" class="btn-text-danger" type="button">파일 변경</button>
+        </div>
+
+        <!-- 옵션 패널 -->
+        <div class="options-grid">
+          <div class="option-block">
+            <label class="option-label" for="targetMBInput">목표 파일 크기 (MB 이하)</label>
+            <div class="target-presets">
+              <button type="button" class="preset-btn" data-mb="5">5 MB</button>
+              <button type="button" class="preset-btn active" data-mb="10">10 MB (기본)</button>
+              <button type="button" class="preset-btn" data-mb="20">20 MB</button>
+              <div class="custom-mb-wrap">
+                <input id="targetMBInput" type="number" min="1" max="100" step="0.5" value="10" />
+                <span>MB</span>
+              </div>
+            </div>
+            <p class="option-hint">Windows 탐색기(1024진법)와 웹 메일/업로드(1000진법) 모두 10MB 이하로 통과되도록 안전 마진(9.95MB)을 자동 적용합니다.</p>
+          </div>
+
+          <div class="option-block">
+            <div class="option-label">화질 및 글자 보호 옵션</div>
+            <div class="toggle-list">
+              <label class="toggle-item">
+                <input id="optPreserveFonts" type="checkbox" checked />
+                <span class="toggle-switch"></span>
+                <span class="toggle-text">
+                  <strong>글자 깨짐 방지 (임베디드 폰트 유지)</strong>
+                  <small>포함된 글꼴·텍스트·수식·차트를 바이트 단위로 100% 보존</small>
+                </span>
+              </label>
+
+              <label class="toggle-item">
+                <input id="optSmartResize" type="checkbox" checked />
+                <span class="toggle-switch"></span>
+                <span class="toggle-text">
+                  <strong>슬라이드 표시 크기 기반 스마트 리사이징</strong>
+                  <small>실제 배치 크기와 자르기(Crop) 영역을 계산해 불필요한 초고해상도만 정리</small>
+                </span>
+              </label>
+
+              <label class="toggle-item">
+                <input id="optRemoveUnused" type="checkbox" checked />
+                <span class="toggle-switch"></span>
+                <span class="toggle-text">
+                  <strong>미사용(삭제된) 숨은 미디어 자동 정리</strong>
+                  <small>슬라이드에서 지웠지만 파일 안에 남아있는 불필요한 이미지 제거</small>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="errorAlert" class="alert alert-error hidden"></div>
+
+        <div class="action-bar">
+          <button id="btnStartCompress" class="btn-primary" type="button" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            최고 화질 유지하며 10MB 이하로 변환 시작
+          </button>
+        </div>
+      </section>
+
+      <!-- 실시간 진행 상태 영역 -->
+      <section id="progressSection" class="card hidden">
+        <div class="progress-header">
+          <div>
+            <div class="progress-title">최고 화질 구간 자동 탐색 중...</div>
+            <div id="progressFileName" class="progress-filename"></div>
+          </div>
+          <div id="progressPercent" class="progress-percent">0%</div>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div id="progressMessage" class="progress-message">PPTX 패키지를 분석하고 있습니다...</div>
+      </section>
+
+      <!-- 결과 리포트 영역 -->
+      <section id="resultSection" class="card hidden">
+        <div class="result-banner" id="resultBanner">
+          <div class="result-banner-left">
+            <div id="resultStatusIcon" class="status-icon"></div>
+            <div>
+              <h2 id="resultHeadline">10MB 이하 고화질 변환 완료!</h2>
+              <p id="resultSubline"></p>
+            </div>
+          </div>
+          <div class="result-banner-actions">
+            <a id="btnDownload" class="btn-primary" href="#" download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              변환된 PPTX 다운로드
+            </a>
+            <button id="btnReset" class="btn-ghost" type="button">다른 파일 변환</button>
+          </div>
+        </div>
+
+        <!-- 경고 / 진단 안내 -->
+        <div id="warningsBox" class="alert alert-warning hidden">
+          <div class="warning-title">추가 용량 절감 안내</div>
+          <ul id="warningsList"></ul>
+          <div id="retryWithoutFontsWrap" class="hidden" style="margin-top: 12px;">
+            <button id="btnRetryWithoutFonts" class="btn-warning" type="button">
+              임베디드 폰트 제외하고 10MB 이하로 다시 변환하기
+            </button>
+          </div>
+        </div>
+
+        <!-- 핵심 KPI 카드 -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">원본 용량</div>
+            <div id="kpiOrigSize" class="kpi-value">-</div>
+            <div id="kpiSlideCount" class="kpi-sub">-</div>
+          </div>
+          <div class="kpi-card kpi-highlight">
+            <div class="kpi-label">변환 완료 용량</div>
+            <div id="kpiFinalSize" class="kpi-value">-</div>
+            <div id="kpiSavedPercent" class="kpi-sub">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">자동 선택된 최고 화질</div>
+            <div id="kpiProfileLabel" class="kpi-value kpi-value-sm">-</div>
+            <div id="kpiProfileSpec" class="kpi-sub">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">글자·구조 보호 상태</div>
+            <div id="kpiProtectStatus" class="kpi-value kpi-value-sm">-</div>
+            <div id="kpiElapsed" class="kpi-sub">-</div>
+          </div>
+        </div>
+
+        <!-- 용량 구성 Before / After -->
+        <div class="report-block">
+          <h3>용량 구성 변화 (변환 전 vs 변환 후)</h3>
+          <div id="breakdownContainer" class="breakdown-list"></div>
+        </div>
+
+        <!-- 이진 탐색 기록 -->
+        <div class="report-block">
+          <h3>화질 최대화 자동 탐색 기록</h3>
+          <div id="searchHistoryList" class="history-chips"></div>
+        </div>
+
+        <!-- 이미지별 상세 내역 -->
+        <details class="details-panel">
+          <summary>이미지별 상세 최적화 내역 보기 (<span id="imageDetailCount">0</span>개)</summary>
+          <div class="table-wrap">
+            <table class="detail-table">
+              <thead>
+                <tr>
+                  <th>파일명</th>
+                  <th>처리 방식</th>
+                  <th>포맷 변화</th>
+                  <th>해상도 변화</th>
+                  <th>원본 크기</th>
+                  <th>최적화 크기</th>
+                  <th>절감률</th>
+                </tr>
+              </thead>
+              <tbody id="imageDetailBody"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      모든 변환은 외부 서버로 전송되지 않고 현재 사용 중인 웹 브라우저 내부에서 100% 안전하게 처리됩니다.
+    </footer>
+  </div>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="compressor-browser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
